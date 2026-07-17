@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>جزيرة المغامرة - Adventure Isle</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="loading-screen">
+    <div class="loading-content">
+      <div class="loading-logo">🏝️</div>
+      <h1 class="loading-title">جزيرة المغامرة</h1>
+      <div class="loading-bar-wrap"><div class="loading-bar" id="loading-bar"></div></div>
+      <p class="loading-text" id="loading-text">جارٍ تحميل العالم...</p>
+    </div>
+  </div>
+  <canvas id="game-canvas"></canvas>
+  <div id="hud" class="hidden">
+    <canvas id="minimap" width="130" height="130"></canvas>
+    <button id="quest-toggle">📜</button>
+    <button id="cam-toggle">📷</button>
+    <div id="crosshair" class="hidden"><div class="ch-dot"></div><div class="ch-ring"></div></div>
+    <button id="bow-close" class="hidden">✕</button>
+    <div id="quest-panel" class="hidden">
+      <div class="quest-header">📜 المهام <span id="quest-close">✕</span></div>
+      <div id="quest-list"></div>
+    </div>
+    <div id="camera-zone"></div>
+    <div id="top-bar">
+      <div class="resource-pill">🍖 <span id="meat-count">0</span></div>
+      <div class="resource-pill">🐟 <span id="fish-count">0</span></div>
+      <div class="resource-pill">🪙 <span id="coin-count">50</span></div>
+      <div class="time-pill" id="time-display">☀️ 12:00</div>
+    </div>
+    <div id="dialogue-bubble" class="hidden"><div id="dialogue-text"></div><div id="dialogue-name"></div></div>
+    <div id="toast" class="hidden"></div>
+    <div id="interact-hint" class="hidden"><span id="interact-text">تفاعل</span></div>
+    <div id="joystick-zone"><div id="joystick-base"><div id="joystick-thumb"></div></div></div>
+    <div id="action-buttons">
+      <button class="action-btn btn-a" id="btn-jump">⬆️<span class="btn-label">قفز</span></button>
+      <button class="action-btn btn-b" id="btn-action">✋<span class="btn-label" id="btn-action-label">تفاعل</span></button>
+      <button class="action-btn btn-c" id="btn-hunt">🏹<span class="btn-label" id="btn-hunt-label">صيد</span></button>
+    </div>
+    <button id="menu-btn">☰</button>
+    <div id="pause-menu" class="hidden">
+      <div class="menu-panel">
+        <h2>القائمة</h2>
+        <div class="menu-stats">
+           <div>اللحوم: <span id="menu-meat">0</span></div>
+           <div>الأسماك: <span id="menu-fish">0</span></div>
+           <div>العملات: <span id="menu-coin">0</span></div>
+        </div>
+        <div class="audio-options">
+          <label><input type="checkbox" id="opt-music" checked> الموسيقى</label>
+          <label><input type="checkbox" id="opt-ambient" checked> الأصوات الطبيعية</label>
+        </div>
+        <button class="menu-option" id="menu-resume">متابعة اللعب</button>
+        <button class="menu-option" id="menu-shop">المتجر 🏪</button>
+        <button class="menu-option" id="menu-travel">الانتقال السريع 🗺️</button>
+        <button class="menu-option" id="menu-save">حفظ الآن</button>
+        <button class="menu-option" id="menu-reset">إعادة تعيين</button>
+      </div>
+    </div>
+    <div id="travel-menu" class="hidden">
+      <div class="menu-panel"><h2>🗺️ الانتقال السريع</h2><div id="travel-list"></div><button class="menu-option" id="travel-close">إغلاق</button></div>
+    </div>
+    <div id="shop-menu" class="hidden">
+      <div class="menu-panel"><h2>🏪 متجر القرية</h2><div class="shop-items">
+        <div class="shop-item"><span>🍖 بيع لحوم (×5)</span><button class="shop-btn" data-sell="meat">+10 🪙</button></div>
+        <div class="shop-item"><span>🐟 بيع أسماك (×5)</span><button class="shop-btn" data-sell="fish">+15 🪙</button></div>
+        <div class="shop-item"><span>🍖 شراء لحوم</span><button class="shop-btn" data-buy="meat">-5 🪙</button></div>
+      </div><button class="menu-option" id="shop-close">إغلاق</button></div>
+    </div>
+    <div id="fishing-minigame" class="hidden">
+      <div class="fish-bar-wrap"><div class="fish-bar-track"><div id="fish-marker"></div><div id="fish-target"></div></div><div class="fish-progress"><div id="fish-fill"></div></div></div>
+    </div>
+  </div>
+  <script type="importmap">{"imports": {"three": "./js/three.module.min.js"}}</script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
