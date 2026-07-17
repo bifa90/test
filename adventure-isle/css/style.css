@@ -1,0 +1,31 @@
+:root { --ui-bg: rgba(255, 255, 255, 0.92); --accent: #ff9eb5; --accent-2: #8ec6e8; --text: #3d4a6b; }
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+body { width: 100%; height: 100%; overflow: hidden; background: #8ec6e8; font-family: sans-serif; position: fixed; }
+#game-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+.hidden { display: none !important; }
+#loading-screen { position: fixed; inset: 0; background: #aee3ff; display: flex; align-items: center; justify-content: center; z-index: 100; }
+#hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
+#hud > * { pointer-events: auto; }
+#minimap { position: absolute; top: 10px; left: 10px; border-radius: 50%; border: 3px solid #fff; }
+#top-bar { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; }
+.resource-pill { background: var(--ui-bg); padding: 5px 15px; border-radius: 20px; font-weight: bold; }
+#joystick-zone { position: absolute; left: 0; bottom: 0; width: 50%; height: 50%; }
+#joystick-base { position: absolute; left: 50px; bottom: 50px; width: 120px; height: 120px; background: rgba(255,255,255,0.2); border-radius: 50%; border: 2px solid #fff; }
+#joystick-thumb { position: absolute; left: 30px; top: 30px; width: 60px; height: 60px; background: #fff; border-radius: 50%; }
+#action-buttons { position: absolute; right: 20px; bottom: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.action-btn { width: 70px; height: 70px; border-radius: 50%; border: 3px solid #fff; background: var(--accent); color: #fff; font-weight: bold; }
+#menu-btn { position: absolute; top: 10px; right: 10px; width: 45px; height: 45px; border-radius: 10px; background: #fff; }
+#pause-menu, #shop-menu, #travel-menu { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.menu-panel { background: #fff; padding: 20px; border-radius: 20px; width: 300px; text-align: center; }
+.menu-option { width: 100%; padding: 10px; margin: 5px 0; border-radius: 10px; border: none; background: var(--accent-2); color: #fff; }
+#quest-panel { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #fff; padding: 20px; border-radius: 20px; width: 280px; z-index: 60; }
+#quest-toggle { position: absolute; top: 60px; right: 10px; width: 45px; height: 45px; border-radius: 10px; background: #fff; }
+#cam-toggle { position: absolute; top: 110px; right: 10px; width: 45px; height: 45px; border-radius: 10px; background: #fff; }
+#toast { position: absolute; top: 20%; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); color: #fff; padding: 10px 20px; border-radius: 20px; }
+#dialogue-bubble { position: absolute; bottom: 150px; left: 50%; transform: translateX(-50%); background: #fff; padding: 15px; border-radius: 15px; width: 80%; text-align: center; }
+#fishing-minigame { position: absolute; bottom: 200px; left: 50%; transform: translateX(-50%); background: #fff; padding: 20px; border-radius: 20px; width: 250px; }
+.fish-bar-track { position: relative; height: 20px; background: #eee; border-radius: 10px; margin: 10px 0; }
+#fish-target { position: absolute; background: rgba(255,0,0,0.3); height: 100%; width: 40px; }
+#fish-marker { position: absolute; background: blue; width: 4px; height: 100%; }
+.fish-progress { height: 10px; background: #eee; }
+#fish-fill { height: 100%; background: green; width: 0; }
